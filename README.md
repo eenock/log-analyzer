@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Log Analyzer
+
+A browser-based log analysis tool for developers. Upload log files, search with regex patterns, filter by log levels and timestamps, and export filtered results.
+
+## Features
+
+- **File Upload** - Drag and drop or browse for `.log`, `.txt`, or `.json` files
+- **Pattern Search** - Search logs with plain text or regular expressions
+- **Log Level Filtering** - Filter by ERROR, WARN, INFO, and DEBUG levels
+- **Time Range Filtering** - Filter logs by date and time range
+- **Statistics Dashboard** - View counts and distributions at a glance
+- **Visualizations** - Pie chart for level distribution, area chart for timeline
+- **Export Results** - Download filtered logs as TXT, JSON, or CSV
+- **Virtualized Rendering** - Handles large log files efficiently
+
+## Supported Log Formats
+
+The parser automatically detects common timestamp and log level patterns:
+
+**Timestamps:**
+- ISO 8601: `2024-01-15T10:30:00.000Z`
+- Apache/Nginx: `15/Jan/2024:10:30:00`
+- Syslog: `Jan 15 10:30:00`
+- Unix timestamps: `1705315800`
+- Common formats: `2024-01-15 10:30:00`
+
+**Log Levels:**
+- ERROR, WARN, INFO, DEBUG (case-insensitive)
+- Bracketed: `[ERROR]`, `[error]`
+- Prefixed: `ERROR:`, `error -`
+
+## Tech Stack
+
+- Next.js 16
+- React 19
+- TypeScript
+- Tailwind CSS
+- Recharts
+- shadcn/ui
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+# Install dependencies
+npm install
+
+# Run development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Usage
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Upload a log file using drag-and-drop or the file browser
+2. View statistics and charts on the dashboard
+3. Use filters to narrow down results:
+   - Toggle log levels (Error, Warn, Info, Debug)
+   - Enter a search query (enable regex mode for patterns)
+   - Set date/time range
+4. Browse filtered logs in the viewer
+5. Export results in your preferred format
 
-## Learn More
+## License
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT
